@@ -1,0 +1,378 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Inter', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+}
+
+body {
+    background: linear-gradient(145deg, #0b2a3b 0%, #1b4f6e 100%);
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 1.5rem;
+}
+
+/* main card */
+.system-container {
+    max-width: 1100px;
+    width: 100%;
+    background: rgba(255, 255, 255, 0.05);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: 2.5rem;
+    padding: 2rem 2rem 2.5rem 2rem;
+    box-shadow: 0 30px 60px rgba(0, 10, 20, 0.6);
+}
+
+/* header with fingerprint icon */
+.header {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    margin-bottom: 1.5rem;
+    padding-bottom: 1rem;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.15);
+}
+
+.header i {
+    font-size: 2.8rem;
+    color: #a3ddff;
+    filter: drop-shadow(0 0 6px #4aa3ff);
+}
+
+.header h1 {
+    font-size: 2rem;
+    font-weight: 600;
+    letter-spacing: -0.5px;
+    background: linear-gradient(120deg, #f0f9ff, #c2e9ff);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+}
+
+.header .badge {
+    margin-left: auto;
+    background: #1f4b6e;
+    color: #bbe1ff;
+    padding: 0.4rem 1.2rem;
+    border-radius: 40px;
+    font-size: 0.9rem;
+    font-weight: 500;
+    border: 1px solid #39799e;
+}
+
+/* two column layout: left scanner panel, right student list */
+.dashboard {
+    display: grid;
+    grid-template-columns: 1fr 1.2fr;
+    gap: 1.8rem;
+    margin: 1.8rem 0;
+}
+
+/* left card — fingerprint scanner simulation */
+.scanner-panel {
+    background: rgba(10, 30, 45, 0.7);
+    border-radius: 2rem;
+    padding: 1.8rem 1.5rem;
+    backdrop-filter: blur(6px);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    box-shadow: inset 0 2px 5px rgba(0,0,0,0.5), 0 8px 20px rgba(0,20,40,0.8);
+}
+
+.scanner-title {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    color: #c2e0ff;
+    font-weight: 500;
+    margin-bottom: 1.5rem;
+}
+
+.scanner-title i {
+    font-size: 1.2rem;
+    color: #56c8ff;
+}
+
+.fingerprint-zone {
+    background: #0a1e2c;
+    border-radius: 2rem;
+    padding: 2rem 1rem;
+    text-align: center;
+    border: 2px dashed #2d6a8f;
+    transition: all 0.2s ease;
+    margin-bottom: 1.5rem;
+    cursor: pointer;
+    box-shadow: 0 0 0 rgba(0,160,255,0.3);
+}
+
+.fingerprint-zone.active-scan {
+    border-color: #4ef9ff;
+    box-shadow: 0 0 22px #00bbff88;
+    background: #0d3347;
+}
+
+.fingerprint-zone i {
+    font-size: 4.2rem;
+    color: #5f9fc0;
+    margin-bottom: 0.5rem;
+}
+
+.fingerprint-zone p {
+    color: #acc6db;
+    font-weight: 400;
+    font-size: 1rem;
+}
+
+.fingerprint-zone .small-hint {
+    font-size: 0.8rem;
+    color: #5f7e99;
+    margin-top: 0.6rem;
+}
+
+/* status & manual override */
+.scan-status {
+    background: #0a2535;
+    border-radius: 1.4rem;
+    padding: 1rem 1.3rem;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 1.8rem;
+    border-left: 6px solid #0080b0;
+}
+
+.status-text {
+    display: flex;
+    flex-direction: column;
+}
+
+.status-label {
+    color: #9bbdd5;
+    font-size: 0.8rem;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+.status-value {
+    color: white;
+    font-weight: 600;
+    font-size: 1.2rem;
+}
+
+.status-value i {
+    color: #41d0ff;
+    margin-right: 5px;
+}
+
+.student-detail-badge {
+    background: #13445a;
+    padding: 0.4rem 1rem;
+    border-radius: 40px;
+    color: #dbecff;
+    font-size: 0.9rem;
+    font-weight: 500;
+    border: 1px solid #2c789b;
+}
+
+/* manual id entry */
+.manual-section {
+    display: flex;
+    gap: 10px;
+    margin-top: 10px;
+}
+
+.manual-section input {
+    flex: 1;
+    background: #0b1f2d;
+    border: 1px solid #2a4f68;
+    padding: 0.9rem 1rem;
+    border-radius: 3rem;
+    color: white;
+    font-size: 0.95rem;
+    outline: none;
+    transition: 0.2s;
+}
+
+.manual-section input::placeholder {
+    color: #557f9c;
+}
+
+.manual-section input:focus {
+    border-color: #60bcff;
+    background: #0b2637;
+}
+
+.manual-section button {
+    background: #1f6485;
+    border: none;
+    border-radius: 3rem;
+    padding: 0 1.5rem;
+    color: white;
+    font-size: 1.2rem;
+    cursor: pointer;
+    transition: 0.2s;
+    border: 1px solid #3892c0;
+}
+
+.manual-section button:hover {
+    background: #247aa3;
+    transform: scale(1.02);
+}
+
+.scan-message {
+    min-height: 2rem;
+    margin-top: 0.8rem;
+    font-size: 0.85rem;
+    color: #ffb570;
+    padding-left: 0.5rem;
+}
+
+/* Right panel - Student list */
+.list-panel {
+    background: rgba(8, 27, 40, 0.7);
+    border-radius: 2rem;
+    padding: 1.8rem 1.5rem;
+    backdrop-filter: blur(6px);
+    border: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+.list-header {
+    display: flex;
+    align-items: center;
+    gap: 0.7rem;
+    color: #b3daf5;
+    font-weight: 600;
+    margin-bottom: 1.2rem;
+}
+
+.list-header i {
+    font-size: 1.4rem;
+}
+
+.student-count {
+    margin-left: auto;
+    background: #1a4c6b;
+    padding: 0.2rem 0.9rem;
+    border-radius: 30px;
+    font-size: 0.9rem;
+    color: white;
+}
+
+.table-container {
+    max-height: 200px;
+    overflow-y: auto;
+    border-radius: 1rem;
+    background: #0a1f2e;
+    margin-bottom: 1.3rem;
+}
+
+.student-table {
+    width: 100%;
+    border-collapse: collapse;
+    color: #d1e3f0;
+    font-size: 0.9rem;
+}
+
+.student-table th {
+    background: #123c54;
+    color: #cce5ff;
+    padding: 0.7rem 0.5rem;
+    font-weight: 500;
+    position: sticky;
+    top: 0;
+    border-bottom: 2px solid #22668b;
+}
+
+.student-table td {
+    padding: 0.6rem 0.5rem;
+    border-bottom: 1px solid #1c4057;
+}
+
+.student-table tbody tr:hover {
+    background: #173f58;
+}
+
+.status-badge {
+    background: #1d5f3e;
+    padding: 0.2rem 0.6rem;
+    border-radius: 30px;
+    font-size: 0.75rem;
+    color: #c3ffcf;
+    display: inline-block;
+}
+
+.status-badge.absent {
+    background: #7a4a3a;
+    color: #ffd6c2;
+}
+
+.activity-log {
+    background: #0a1f2e;
+    border-radius: 1.2rem;
+    padding: 1rem;
+}
+
+.activity-title {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    color: #9ac7e7;
+    font-size: 0.9rem;
+    margin-bottom: 0.8rem;
+}
+
+.log-list {
+    list-style: none;
+    max-height: 100px;
+    overflow-y: auto;
+    font-size: 0.8rem;
+    color: #b4cfe3;
+}
+
+.log-list li {
+    padding: 0.3rem 0;
+    border-bottom: 1px dashed #1c4b66;
+    display: flex;
+    gap: 8px;
+}
+
+.log-list li i {
+    color: #44b5e6;
+    width: 16px;
+}
+
+footer {
+    margin-top: 1.8rem;
+    text-align: center;
+    color: #7d9eb3;
+    font-size: 0.85rem;
+    border-top: 1px solid rgba(255,255,255,0.05);
+    padding-top: 1.2rem;
+}
+
+/* scrollbar styling */
+.table-container::-webkit-scrollbar,
+.log-list::-webkit-scrollbar {
+    width: 6px;
+}
+
+.table-container::-webkit-scrollbar-track,
+.log-list::-webkit-scrollbar-track {
+    background: #0d3143;
+}
+
+.table-container::-webkit-scrollbar-thumb,
+.log-list::-webkit-scrollbar-thumb {
+    background: #2a6d96;
+    border-radius: 10px;
+}
+
+/* responsive */
+@media (max-width: 750px) {
+    .dashboard {
+        grid-template-columns: 1fr;
+    }
+}

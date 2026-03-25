@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Student Fingerprint System | Bio-metrics</title>
+    <!-- Font Awesome for icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="system-container">
+        <!-- Header with fingerprint icon -->
+        <div class="header">
+            <i class="fas fa-fingerprint"></i>
+            <h1>Student Fingerprint System</h1>
+            <div class="badge">Bio-metric Attendance</div>
+        </div>
+
+        <!-- Two column layout: left scanner panel, right student list -->
+        <div class="dashboard">
+            <!-- Left panel - Fingerprint Scanner Simulation -->
+            <div class="scanner-panel">
+                <div class="scanner-title">
+                    <i class="fas fa-circle-nodes"></i>
+                    <span>FINGERPRINT SCANNER</span>
+                </div>
+
+                <!-- Fingerprint scan zone (clickable) -->
+                <div class="fingerprint-zone" id="fingerprintZone">
+                    <i class="fas fa-hand-paper"></i>
+                    <i class="fas fa-fingerprint"></i>
+                    <p>Place finger on scanner</p>
+                    <div class="small-hint">click to simulate scan</div>
+                </div>
+
+                <!-- Current scan status -->
+                <div class="scan-status" id="scanStatus">
+                    <div class="status-text">
+                        <span class="status-label">STATUS</span>
+                        <span class="status-value" id="statusValue">
+                            <i class="fas fa-hourglass-half"></i> Waiting for scan
+                        </span>
+                    </div>
+                    <div class="student-detail-badge" id="studentIdBadge">—</div>
+                </div>
+
+                <!-- Manual ID entry (fallback / registration) -->
+                <div class="manual-section">
+                    <input type="text" id="studentIdInput" placeholder="Enter student ID (e.g. S12345)" autocomplete="off">
+                    <button id="manualVerifyBtn"><i class="fas fa-search"></i></button>
+                </div>
+                
+                <!-- Message area for errors / success -->
+                <div id="scanMessage" class="scan-message"></div>
+            </div>
+
+            <!-- Right panel - Student List / Records -->
+            <div class="list-panel">
+                <div class="list-header">
+                    <i class="fas fa-users"></i>
+                    <span>REGISTERED STUDENTS</span>
+                    <span class="student-count" id="studentCount">3</span>
+                </div>
+
+                <!-- Student table -->
+                <div class="table-container">
+                    <table class="student-table" id="studentTable">
+                        <thead>
+                            <tr>
+                                <th>ID</th>
+                                <th>Name</th>
+                                <th>Last Scan</th>
+                                <th>Status</th>
+                            </tr>
+                        </thead>
+                        <tbody id="studentTableBody">
+                            <!-- Filled dynamically via JS -->
+                        </tbody>
+                    </table>
+                </div>
+
+                <!-- Recent activity log -->
+                <div class="activity-log">
+                    <div class="activity-title">
+                        <i class="fas fa-clock"></i>
+                        <span>RECENT SCANS</span>
+                    </div>
+                    <ul class="log-list" id="logList">
+                        <li>— No scans yet —</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+        <!-- Footer -->
+        <footer>
+            <p>Student Fingerprint System • Secure Identity Management</p>
+        </footer>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
